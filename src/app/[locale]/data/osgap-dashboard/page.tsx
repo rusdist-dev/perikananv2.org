@@ -1,6 +1,7 @@
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import heroImage from '@/assets/osgap/hero.jpg';
+import logoFrci from '@/assets/logo-frci.png';
 import logoAfd from '@/assets/osgap/logo-afd.png';
 import logoIrd from '@/assets/osgap/logo-ird.png';
 import logoRekam from '@/assets/osgap/logo-rekam.png';
@@ -79,12 +80,12 @@ export default async function OsgapDashboardPage({ params }: { params: Promise<{
             <h1 className="mt-1.5 max-w-[20ch] text-2xl font-bold leading-tight md:text-4xl">{o.title}</h1>
             <p className="mt-2 text-base text-white/85">{o.lede}</p>
           </div>
-          <div
+          {/* <div
             aria-label={o.partnersAria}
             className="relative flex flex-wrap items-center gap-x-8 gap-y-3 bg-white px-5 py-3 md:px-7"
           >
             {partnerLogos('h-8 md:h-12')}
-          </div>
+          </div> */}
         </div>
 
         {/* Pengantar + alur neraca -> indikator -> kebijakan */}
@@ -142,15 +143,19 @@ export default async function OsgapDashboardPage({ params }: { params: Promise<{
           <OsgapViews locale={locale} />
         </div>
 
-        <footer className="mt-10 flex flex-wrap items-center justify-between gap-3 border-t border-border pt-4 text-sm text-muted">
-          <span>
-            {o.developedBy} <b className="font-semibold text-fg">Rekam Nusantara Foundation</b>
-          </span>
-          <div
-            aria-label={o.partnersAria}
-            className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-md border border-border bg-white px-4 py-2"
-          >
-            {partnerLogos('h-8')}
+        <footer className="mt-10 flex flex-col gap-4 border-t border-border pt-4 text-sm text-muted sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span>{o.developedBy}</span>
+            <div className="flex items-center gap-x-6 rounded-md border border-border bg-white px-4 py-2">
+              <Image src={logoRekam} alt="Rekam Nusantara Foundation" className="h-8 w-auto object-contain" />
+              <Image src={logoFrci} alt="FRCI" className="h-8 w-auto object-contain" />
+            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span>{o.supportedBy}</span>
+            <div className="flex items-center rounded-md border border-border bg-white px-4 py-2">
+              <Image src={logoAfd} alt="AFD, Agence Française de Développement" className="h-8 w-auto object-contain" />
+            </div>
           </div>
         </footer>
       </Container>

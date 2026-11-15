@@ -186,6 +186,7 @@ const en = {
     { title: 'Cushion livelihoods.', body: 'Diversify income and add value locally so households can absorb rebuilding cuts.' },
   ],
   developedBy: 'Developed by',
+  supportedBy: 'With the support from',
   partnersAria: 'Partners',
 
   institutions: {
@@ -675,6 +676,7 @@ const id: OsgapDictionary = {
     { title: 'Lindungi mata pencaharian.', body: 'Diversifikasi pendapatan dan tambahkan nilai secara lokal agar rumah tangga mampu menanggung pengurangan selama pemulihan.' },
   ],
   developedBy: 'Dikembangkan oleh',
+  supportedBy: 'Dengan dukungan dari',
   partnersAria: 'Mitra',
 
   institutions: {
