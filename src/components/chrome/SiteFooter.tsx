@@ -21,6 +21,12 @@ const FOOTER_SECTION_IDS = new Set(['nav-program', 'nav-discover', 'nav-data']);
  *  cuma muncul di footer. */
 const PARENT_ORG_URL = 'https://rekam.org';
 
+/** Nama kebijakan induk sama di semua bahasa, jadi tidak lewat kamus. */
+const PARENT_ORG_LINKS = [
+  { label: 'Safeguarding', href: 'https://rekam.org/en/safeguarding' },
+  { label: 'Brand Guideline', href: 'https://rekam.org/en/brand-guideline' },
+];
+
 function FooterNavColumn({
   heading,
   items,
@@ -100,6 +106,20 @@ export function SiteFooter({ locale }: { locale: Locale }) {
               REKAM
             </AppLink>
           </p>
+          <ul className="flex flex-col gap-1.5">
+            {PARENT_ORG_LINKS.map((link) => (
+              <li key={link.href}>
+                <AppLink
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-primary-fg/90 hover:text-primary-fg hover:underline"
+                >
+                  {link.label}
+                </AppLink>
+              </li>
+            ))}
+          </ul>
         </div>
 
         {sections.map((section) => (
