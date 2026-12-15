@@ -966,6 +966,27 @@ function formatIssues(issues: { path: PropertyKey[]; message: string }[]): strin
   return issues.map((issue) => `${issue.path.join('.') || '(akar)'}: ${issue.message}`).join('; ');
 }
 
+/** CMS kadang mengirim `value` yang sama lebih dari sekali dalam satu daftar
+ *  opsi (mis. "WPPNRI-713" dua kali). Dropdown hanya butuh satu baris per
+ *  nilai -- duplikatnya membuat key React bentrok dan pilihannya tampil
+ *  ganda -- jadi entri bernilai sama digabung dan hitungannya (`countKey`)
+ *  dijumlah. Urutan kemunculan pertama dipertahankan. */
+function dedupeOptions<K extends string, T extends { value: string } & Record<K, number>>(
+  options: T[],
+  countKey: K,
+): T[] {
+  const byValue = new Map<string, T>();
+  for (const option of options) {
+    const existing = byValue.get(option.value);
+    if (existing) {
+      byValue.set(option.value, { ...existing, [countKey]: existing[countKey] + option[countKey] });
+    } else {
+      byValue.set(option.value, option);
+    }
+  }
+  return [...byValue.values()];
+}
+
 function describeItem(item: unknown, index: number): string {
   if (item && typeof item === 'object') {
     const record = item as Record<string, unknown>;
@@ -1271,7 +1292,7 @@ const loadIkanOptionsMemo = cache(
  *  dan orang menyimpulkan datanya yang tidak ada. */
 function validateIkanOptions(level: IkanFilterLevel, raw: unknown): IkanOption[] {
   const parsed = ikanOptionsSchema.safeParse(raw);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) return dedupeOptions(parsed.data, 'jumlahTrip');
 
   console.error(
     `[konten] opsi filter IKAN "${level}" dibuang karena tidak lolos validasi (${mode}): ` +
@@ -1624,7 +1645,7 @@ const loadBscOptionsMemo = cache(
  *  hilang, dan orang menyimpulkan datanya yang tidak ada. */
 function validateBscOptions(level: BscFilterLevel, raw: unknown): BscOption[] {
   const parsed = bscOptionsSchema.safeParse(raw);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) return dedupeOptions(parsed.data, 'jumlahTrip');
 
   console.error(
     `[konten] opsi filter BSC "${level}" dibuang karena tidak lolos validasi (${mode}): ` +
@@ -1963,7 +1984,7 @@ const loadHiupariOptionsMemo = cache(async (): Promise<HiupariOption[]> => {
  *  hilang, dan orang menyimpulkan datanya yang tidak ada. */
 function validateHiupariOptions(raw: unknown): HiupariOption[] {
   const parsed = hiupariOptionsSchema.safeParse(raw);
-  if (parsed.success) return parsed.data;
+  if (parsed.success) return dedupeOptions(parsed.data, 'jumlahIndividu');
 
   console.error(
     `[konten] opsi spesies HIUPARI dibuang karena tidak lolos validasi (${mode}): ` +
