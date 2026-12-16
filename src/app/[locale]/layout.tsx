@@ -71,7 +71,7 @@ export default async function LocaleLayout({
   const typed: Locale = locale;
 
   return (
-    <html lang={htmlLang[typed]} className={sans.variable}>
+    <html lang={htmlLang[typed]} className={sans.variable} data-scroll-behavior="smooth">
       <body className="overflow-x-clip">
         <ArticleLocaleAlternatesProvider>
           <SiteShell locale={typed}>{children}</SiteShell>

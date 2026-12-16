@@ -72,7 +72,7 @@ export function ProgramNusacore({ locale }: { locale: Locale }) {
             src={banner}
             alt={t.nusacoreBannerAlt}
             sizes="(min-width: 1024px) 320px, 100vw"
-            className="h-full w-full"
+            className="h-auto w-full"
           />
 
           <div className="pt-12 lg:pt-16">
@@ -88,7 +88,7 @@ export function ProgramNusacore({ locale }: { locale: Locale }) {
               {ABOUT_POINTS.map((point) => (
                 <li key={point.lead} className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1C5A80]">
-                    <Image src={point.icon} alt="" aria-hidden className="h-5 w-5" />
+                    <Image src={point.icon} alt="" aria-hidden className="h-5 w-auto" />
                   </span>
                   <p className="text-sm leading-relaxed text-black md:text-base">
                     <span className="font-bold text-black">{point.lead}</span> {point.rest}
@@ -111,7 +111,7 @@ export function ProgramNusacore({ locale }: { locale: Locale }) {
               {IMPACT_STATS.map((stat) => (
                 <div key={stat.label} className="flex items-center gap-3">
                   <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[#c8d1D9]">
-                    <Image src={stat.icon} alt="" aria-hidden className="h-7 w-7" />
+                    <Image src={stat.icon} alt="" aria-hidden className="h-7 w-auto" />
                   </span>
                   <div>
                     <p className="text-2xl font-bold text-[#1D6F64]">{stat.value}</p>
@@ -126,7 +126,7 @@ export function ProgramNusacore({ locale }: { locale: Locale }) {
               {COMMODITIES.map((item) => (
                 <div key={item.label} className="flex items-center gap-3">
                   <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#c8d1D9]">
-                    <Image src={item.icon} alt="" aria-hidden className="h-6 w-6" />
+                    <Image src={item.icon} alt="" aria-hidden className="h-6 w-auto" />
                   </span>
                   <p className="text-md font-semibold">{item.label}</p>
                 </div>
